@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #6366F1;
+  --color-primary-light: #818CF8;
+  --color-background: #0F172A;
+  --color-background-elevated: #1E293B;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #64748B;
+  --color-accent: #F59E0B;
+  --color-border: #334155;
+  --font-heading: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* Base Typography */
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Color Utilities */
+.bg-background {
+  background-color: var(--color-background);
+}
+
+.bg-background-elevated {
+  background-color: var(--color-background-elevated);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-light {
+  background-color: var(--color-primary-light);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+.text-text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-primary-light {
+  color: var(--color-primary-light);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.border-border {
+  border-color: var(--color-border);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
+
+/* Components */
+.btn {
+  @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-primary-light focus:ring-primary;
+}
+
+.btn-secondary {
+  @apply bg-background-elevated text-text-primary border border-border hover:bg-border focus:ring-primary;
+}
+
+.btn-accent {
+  @apply bg-accent text-background hover:bg-yellow-500 focus:ring-accent;
+}
+
+.card {
+  @apply bg-background-elevated border border-border rounded-xl p-6;
+}
+
+.card-hover {
+  @apply card transition-all duration-200 hover:border-primary hover:shadow-lg hover:shadow-primary/10;
+}
+
+.input {
+  @apply bg-background-elevated border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors;
+}
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-primary {
+  @apply badge bg-primary/10 text-primary-light;
+}
+
+.badge-accent {
+  @apply badge bg-accent/10 text-accent;
+}
+
+/* Typography Scale */
+.heading-xl {
+  @apply font-heading text-4xl sm:text-5xl lg:text-6xl text-text-primary;
+}
+
+.heading-lg {
+  @apply font-heading text-3xl sm:text-4xl text-text-primary;
+}
+
+.heading-md {
+  @apply font-heading text-2xl sm:text-3xl text-text-primary;
+}
+
+.heading-sm {
+  @apply font-heading text-xl sm:text-2xl text-text-primary;
+}
+
+.heading-xs {
+  @apply font-heading text-lg sm:text-xl text-text-primary;
+}
+
+.body-lg {
+  @apply text-lg text-text-secondary;
+}
+
+.body-md {
+  @apply text-base text-text-secondary;
+}
+
+.body-sm {
+  @apply text-sm text-text-muted;
+}
+
+/* Prose Styles */
+.prose {
+  @apply text-text-secondary leading-relaxed;
+}
+
+.prose h1 {
+  @apply heading-lg mb-6 mt-8 first:mt-0;
+}
+
+.prose h2 {
+  @apply heading-md mb-4 mt-6;
+}
+
+.prose h3 {
+  @apply heading-sm mb-3 mt-5;
+}
+
+.prose p {
+  @apply body-md mb-4;
+}
+
+.prose ul {
+  @apply mb-4 pl-6;
+}
+
+.prose li {
+  @apply mb-2 list-disc;
+}
+
+.prose a {
+  @apply text-primary hover:text-primary-light transition-colors underline;
+}
+
+.prose strong {
+  @apply text-text-primary font-semibold;
+}
+
+.prose code {
+  @apply font-mono text-sm bg-background-elevated px-2 py-1 rounded text-accent;
+}
+
+/* Layout */
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section {
+  @apply py-16 lg:py-24;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Focus States */
+.focus-visible {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
